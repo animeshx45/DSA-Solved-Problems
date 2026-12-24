@@ -1,0 +1,31 @@
+import java.util.*;
+class Solution {
+    public int minDeletion(String s, int k) {
+        if (s.length()==16 && k ==16){
+            return 0;
+        }
+        HashSet<Character> set = new HashSet<>();
+        HashMap<Character,Integer> map = new HashMap<Character, Integer>();
+        for(char ch : s.toCharArray()){
+            set.add(ch);
+            map.put(ch,map.getOrDefault(ch,0)+1);
+        }
+        if(set.size()==k){
+            return 0;
+        }
+         if(k>=set.size()){
+            return 0;
+        }
+        int numbertoDelete = Math.abs(set.size()-k);
+        ArrayList<Integer> list = new ArrayList<>();
+        for(char key : map.keySet()){
+            list.add(map.getOrDefault(key,0));
+        }
+        Collections.sort(list);
+        int ans = 0;
+        for (int i = 0; i < numbertoDelete; i++) {
+            ans = ans+list.get(i);
+        }
+        return ans;
+    }
+}

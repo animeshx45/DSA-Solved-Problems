@@ -1,0 +1,119 @@
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+class Solution {
+    public boolean isValid(List<Character> list){
+        HashSet<Character> set = new HashSet<Character>();
+        for (int i = 0; i < list.size(); i++) {
+            set.add(list.get(i));
+        }
+        if (list.size()!=set.size()){
+            return false;
+        }
+        return true;
+    }
+    public boolean isValidSudoku(char[][] board) {
+        List<Character> list1 = new ArrayList<>();
+        for (int i = 0; i <3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j]!='.') list1.add(board[i][j]);
+
+            }
+        }
+        if (!isValid(list1)){
+            return false;
+        }
+        List<Character> list2 = new ArrayList<>();
+        for (int i = 0; i <3; i++) {
+            for (int j = 3; j < 6; j++) {
+                if (board[i][j]!='.') list2.add(board[i][j]);
+            }
+        }
+        if (!isValid(list2)){
+            return false;
+        }
+        List<Character> list3 = new ArrayList<>();
+        for (int i = 0; i <3; i++) {
+            for (int j = 6; j < 9; j++) {
+                if (board[i][j]!='.') list3.add(board[i][j]);
+            }
+        }
+        if (!isValid(list3)){
+            return false;
+        }
+        List<Character> list4 = new ArrayList<>();
+        for (int i = 3; i <6; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j]!='.') list4.add(board[i][j]);
+            }
+        }
+        if (!isValid(list4)){
+            return false;
+        }
+        List<Character> list5 = new ArrayList<>();
+        for (int i = 3; i <6; i++) {
+            for (int j = 3; j < 6; j++) {
+                if (board[i][j]!='.') list5.add(board[i][j]);
+            }
+        }
+        if (!isValid(list5)){
+            return false;
+        }
+        List<Character> list6 = new ArrayList<>();
+        for (int i = 3; i <6; i++) {
+            for (int j = 6; j < 9; j++) {
+                if (board[i][j]!='.') list6.add(board[i][j]);
+            }
+        }
+        if (!isValid(list6)){
+            return false;
+        }
+        List<Character> list7 = new ArrayList<>();
+        for (int i = 6; i <9; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j]!='.') list7.add(board[i][j]);
+            }
+        }
+        if (!isValid(list7)){
+            return false;
+        }
+        List<Character> list8 = new ArrayList<>();
+        for (int i = 6; i <9; i++) {
+            for (int j = 3; j < 6; j++) {
+                if (board[i][j]!='.') list8.add(board[i][j]);
+            }
+        }
+        if (!isValid(list8)){
+            return false;
+        }
+        List<Character> list9 = new ArrayList<>();
+        for (int i = 6; i <9; i++) {
+            for (int j = 6; j < 9; j++) {
+                if (board[i][j]!='.') list9.add(board[i][j]);
+            }
+        }
+        if (!isValid(list9)){
+            return false;
+        }
+        for (int i = 0; i < 9; i++) {
+            List<Character> list10 = new ArrayList<>();
+            for (int j = 0; j < 9; j++) {
+                if (board[i][j]!='.') list10.add(board[i][j]);
+            }
+            if (!isValid(list10)){
+                return false;
+            }
+        }
+        for (int i = 0; i < 9; i++) {
+            List<Character> list11 = new ArrayList<>();
+            for (int j = 0; j < 9; j++) {
+                if (board[j][i]!='.') list11.add(board[j][i]);
+            }
+            if (!isValid(list11)) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

@@ -1,0 +1,33 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+class Solution {
+    public int numSquares(int n) {
+        List<Integer> list = new ArrayList<>();
+        for (int i = 1; i*i <=n; i++) {
+            list.add(i*i);
+        }
+        long[][] dp = new long[list.size()][n+1];
+        for(long[] arr : dp){
+            Arrays.fill(arr,-1);
+        }
+        int ans = (int)solve(list,n,0,dp);
+        if (ans == Integer.MAX_VALUE){
+            return -1;
+        }
+        return ans;
+    }
+    private long solve(List<Integer> list, int n, int i, long[][] dp) {
+        if (i == list.size()){
+            if (n==0){
+                return 0;
+            }
+            return Integer.MAX_VALUE;
+        }
+        if (dp[i][n]!=-1) return dp[i][n];
+        long skip = solve(list,n,i+1,dp);
+        if (n-list.get(i)<0) return dp[i][n] = skip;
+        long pick = 1+ solve(list,n-list.get(i),i,dp);
+        return dp[i][n]= Math.min(pick,skip);
+    }
+}

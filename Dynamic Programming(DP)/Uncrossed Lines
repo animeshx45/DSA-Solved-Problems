@@ -1,0 +1,20 @@
+import java.util.Arrays;
+class Solution {
+    public int maxUncrossedLines(int[] nums1, int[] nums2) {
+        int [][] dp = new int[nums1.length][nums2.length];
+        for(int [] arr: dp){
+            Arrays.fill(arr,-1);
+        }
+        return MUL(nums1,nums2,nums1.length-1,nums2.length-1,dp);
+    }
+    private int MUL(int[] nums1, int[] nums2, int m, int n, int[][] dp) {
+        if (m<0 || n<0){
+            return 0;
+        }
+        if (dp[m][n]!=-1) return dp[m][n];
+        if (nums1[m]==nums2[n]){
+            return dp[m][n] = 1+MUL(nums1,nums2,m-1,n-1,dp);
+        }
+        return dp[m][n] = Math.max(MUL(nums1,nums2,m-1,n,dp),MUL(nums1,nums2,m,n-1,dp));
+    }
+}

@@ -1,0 +1,26 @@
+class Solution {
+    public int longestPalindromeSubseq(String s) {
+        if(s.length()==1){
+            return 1;
+        }
+        char [] arr = s.toCharArray();
+        int[][] dp = new int[s.length()][s.length()];
+        for(int [] arr1: dp){
+            Arrays.fill(arr1,-1);
+        }
+        return LPS(arr,0,arr.length-1,dp);
+    }
+    private int LPS(char[] arr, int i, int j,int[][] dp) {
+        if (i == j) {
+            return dp[i][j] = 1;
+        }
+        if(i >j){
+            return 0;
+        }
+        if(dp[i][j]!=-1) return dp[i][j];
+        if (arr[i]==arr[j]){
+            return dp[i][j] = 2+LPS(arr,i+1,j-1,dp);
+        }
+        return dp[i][j] = Math.max(LPS(arr,i+1,j,dp),LPS(arr,i,j-1,dp));
+    }
+}

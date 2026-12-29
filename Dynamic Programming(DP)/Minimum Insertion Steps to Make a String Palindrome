@@ -1,0 +1,25 @@
+import java.util.Arrays;
+class Solution {
+    public int minInsertions(String s) {
+        int[][] dp = new int[s.length()][s.length()];
+        for(int arr []:dp){
+            Arrays.fill(arr,-1);
+        }
+        char[] arr = s.toCharArray();
+        int len = MIS(arr,0,arr.length-1,dp);
+        return arr.length-len;
+    }
+    private int MIS(char[] arr, int i, int j, int[][] dp) {
+        if (i == j){
+            return 1;
+        }
+        if (i>j){
+            return 0;
+        }
+        if (dp[i][j] !=-1) return dp[i][j];
+        if (arr[i] == arr[j]){
+            return dp[i][j] = 2+MIS(arr,i+1,j-1,dp);
+        }
+        return dp[i][j] = Math.max(MIS(arr,i+1,j,dp),MIS(arr,i,j-1,dp));
+    }
+}

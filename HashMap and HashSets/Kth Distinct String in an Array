@@ -1,0 +1,25 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+class Solution {
+    public String kthDistinct(String[] arr, int k) {
+        HashMap<String,Integer> map = new LinkedHashMap<String, Integer>();
+        for (int i = 0; i < arr.length; i++) {
+            map.put(arr[i],map.getOrDefault(arr[i],0)+1);
+        }
+        ArrayList<String> list = new ArrayList<String>();
+        for(String str : map.keySet()){
+            int freq = map.getOrDefault(str,0);
+            if (freq == 1){
+                list.add(str);
+            }
+            else{
+                continue;
+            }
+        }
+        if (list.size()<k){
+            return "";
+        }
+        return list.get(k-1);
+    }
+}
